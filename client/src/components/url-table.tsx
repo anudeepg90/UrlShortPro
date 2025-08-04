@@ -229,75 +229,77 @@ export default function UrlTable({ onShowAnalytics }: UrlTableProps) {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <Table className="w-full">
-              <TableHeader>
-                <TableRow className="border-b border-gray-100 bg-gradient-to-r from-blue-50/30 to-indigo-50/30">
-                  <TableHead className="font-semibold text-gray-700 py-4 px-6 w-[35%]">Original URL</TableHead>
-                  <TableHead className="font-semibold text-gray-700 py-4 px-6 w-[25%]">Short Link</TableHead>
-                  <TableHead className="font-semibold text-gray-700 py-4 px-6 w-[15%] text-center">Clicks</TableHead>
-                  <TableHead className="font-semibold text-gray-700 py-4 px-6 w-[15%]">Created</TableHead>
-                  <TableHead className="font-semibold text-gray-700 py-4 px-6 w-[10%] text-center">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredUrls.map((url) => (
-                  <TableRow key={url.id} className="hover:bg-gradient-to-r hover:from-blue-50/30 hover:to-indigo-50/30 transition-all duration-200 border-b border-gray-100">
-                    <TableCell className="py-6 px-6 align-top">
-                      <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0">
-                          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center shadow-md">
-                            <ExternalLink className="text-white h-5 w-5" />
+          <>
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <Table className="w-full">
+                <TableHeader>
+                  <TableRow className="border-b border-gray-100 bg-gradient-to-r from-blue-50/30 to-indigo-50/30">
+                    <TableHead className="font-semibold text-gray-700 py-4 px-6 w-[35%]">Original URL</TableHead>
+                    <TableHead className="font-semibold text-gray-700 py-4 px-6 w-[25%]">Short Link</TableHead>
+                    <TableHead className="font-semibold text-gray-700 py-4 px-6 w-[15%] text-center">Clicks</TableHead>
+                    <TableHead className="font-semibold text-gray-700 py-4 px-6 w-[15%]">Created</TableHead>
+                    <TableHead className="font-semibold text-gray-700 py-4 px-6 w-[10%] text-center">Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filteredUrls.map((url) => (
+                    <TableRow key={url.id} className="hover:bg-gradient-to-r hover:from-blue-50/30 hover:to-indigo-50/30 transition-all duration-200 border-b border-gray-100">
+                      <TableCell className="py-6 px-6 align-top">
+                        <div className="flex items-start gap-4">
+                          <div className="flex-shrink-0">
+                            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center shadow-md">
+                              <ExternalLink className="text-white h-5 w-5" />
+                            </div>
                           </div>
-                        </div>
-                        <div className="min-w-0 flex-1 space-y-3">
-                          <div>
-                            <p className="text-sm font-medium text-gray-900 mb-2">
-                              {url.title || "Shortened Link"}
-                            </p>
-                            <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
-                              <p className="text-sm text-gray-600 break-all leading-relaxed">
-                                {url.longUrl}
+                          <div className="min-w-0 flex-1 space-y-3">
+                            <div>
+                              <p className="text-sm font-medium text-gray-900 mb-2">
+                                {url.title || "Shortened Link"}
                               </p>
+                              <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
+                                <p className="text-sm text-gray-600 break-all leading-relaxed">
+                                  {url.longUrl}
+                                </p>
+                              </div>
                             </div>
+                            {url.tags && url.tags.length > 0 && (
+                              <div className="flex items-center gap-2 flex-wrap">
+                                {url.tags.slice(0, 3).map((tag) => (
+                                  <Badge key={tag} variant="secondary" className="text-xs px-2 py-1 bg-gradient-to-r from-blue-100 to-indigo-100 text-blue-700 border border-blue-200">
+                                    {tag}
+                                  </Badge>
+                                ))}
+                                {url.tags.length > 3 && (
+                                  <Badge variant="outline" className="text-xs px-2 py-1 border-blue-200 text-blue-600">
+                                    +{url.tags.length - 3} more
+                                  </Badge>
+                                )}
+                              </div>
+                            )}
                           </div>
-                          {url.tags && url.tags.length > 0 && (
-                            <div className="flex items-center gap-2 flex-wrap">
-                              {url.tags.slice(0, 3).map((tag) => (
-                                <Badge key={tag} variant="secondary" className="text-xs px-2 py-1 bg-gradient-to-r from-blue-100 to-indigo-100 text-blue-700 border border-blue-200">
-                                  {tag}
-                                </Badge>
-                              ))}
-                              {url.tags.length > 3 && (
-                                <Badge variant="outline" className="text-xs px-2 py-1 border-blue-200 text-blue-600">
-                                  +{url.tags.length - 3} more
-                                </Badge>
-                              )}
-                            </div>
-                          )}
                         </div>
-                      </div>
-                    </TableCell>
-                    <TableCell className="py-6 px-6 align-top">
-                      <div className="flex items-start gap-3">
-                        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg px-3 py-2 flex-1 min-w-0">
-                          <code className="text-sm font-mono text-blue-700 break-all block">
-                            {url.customAlias || url.shortId}
-                          </code>
+                      </TableCell>
+                      <TableCell className="py-6 px-6 align-top">
+                        <div className="flex items-start gap-3">
+                          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg px-3 py-2 flex-1 min-w-0">
+                            <code className="text-sm font-mono text-blue-700 break-all block">
+                              {url.customAlias || url.shortId}
+                            </code>
+                          </div>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => copyToClipboard(url)}
+                            className="h-8 w-8 p-0 hover:bg-blue-50 hover:text-blue-600 transition-colors flex-shrink-0"
+                            title="Copy to clipboard"
+                          >
+                            <Copy className="h-4 w-4" />
+                          </Button>
                         </div>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => copyToClipboard(url)}
-                          className="h-8 w-8 p-0 hover:bg-blue-50 hover:text-blue-600 transition-colors flex-shrink-0"
-                          title="Copy to clipboard"
-                        >
-                          <Copy className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </TableCell>
-                    <TableCell className="py-6 px-6 align-top">
-                      <div className="flex items-center justify-center gap-2">
+                      </TableCell>
+                      <TableCell className="py-6 px-6 align-top">
+                        <div className="flex items-center justify-center gap-2">
                         <div className="bg-gradient-to-r from-blue-100 to-indigo-100 rounded-full px-3 py-1 border border-blue-200">
                           <span className="text-sm font-semibold text-blue-700">
                             {url.clickCount}
@@ -359,8 +361,130 @@ export default function UrlTable({ onShowAnalytics }: UrlTableProps) {
               </TableBody>
             </Table>
           </div>
-        )}
-      </div>
+          
+          {/* Mobile Card View */}
+          <div className="md:hidden space-y-4">
+            {filteredUrls.map((url) => (
+              <Card key={url.id} className="border border-gray-200 shadow-sm">
+                <CardContent className="p-4">
+                  <div className="space-y-4">
+                    {/* URL Info */}
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center shadow-md flex-shrink-0">
+                        <ExternalLink className="text-white h-5 w-5" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-gray-900 mb-2">
+                          {url.title || "Shortened Link"}
+                        </p>
+                        <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
+                          <p className="text-sm text-gray-600 break-all leading-relaxed">
+                            {url.longUrl}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Short Link */}
+                    <div className="flex items-center gap-2">
+                      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg px-3 py-2 flex-1 min-w-0">
+                        <code className="text-sm font-mono text-blue-700 break-all block">
+                          {url.customAlias || url.shortId}
+                        </code>
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => copyToClipboard(url)}
+                        className="h-8 w-8 p-0 hover:bg-blue-50 hover:text-blue-600 transition-colors flex-shrink-0"
+                        title="Copy to clipboard"
+                      >
+                        <Copy className="h-4 w-4" />
+                      </Button>
+                    </div>
+                    
+                    {/* Tags */}
+                    {url.tags && url.tags.length > 0 && (
+                      <div className="flex items-center gap-2 flex-wrap">
+                        {url.tags.slice(0, 3).map((tag) => (
+                          <Badge key={tag} variant="secondary" className="text-xs px-2 py-1 bg-gradient-to-r from-blue-100 to-indigo-100 text-blue-700 border border-blue-200">
+                            {tag}
+                          </Badge>
+                        ))}
+                        {url.tags.length > 3 && (
+                          <Badge variant="outline" className="text-xs px-2 py-1 border-blue-200 text-blue-600">
+                            +{url.tags.length - 3} more
+                          </Badge>
+                        )}
+                      </div>
+                    )}
+                    
+                    {/* Stats and Actions */}
+                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                      <div className="flex items-center gap-4 text-sm text-gray-600">
+                        <div className="flex items-center gap-1">
+                          <div className="bg-gradient-to-r from-blue-100 to-indigo-100 rounded-full px-2 py-1 border border-blue-200">
+                            <span className="text-sm font-semibold text-blue-700">
+                              {url.clickCount}
+                            </span>
+                          </div>
+                          <span>clicks</span>
+                        </div>
+                        <span>•</span>
+                        <span>{new Date(url.createdAt).toLocaleDateString()}</span>
+                      </div>
+                      
+                      <div className="flex items-center gap-1">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => onShowAnalytics(url.id)}
+                          className="h-8 w-8 p-0 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                          title="View analytics"
+                        >
+                          <BarChart3 className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleEdit(url)}
+                          className="h-8 w-8 p-0 hover:bg-blue-50 hover:text-blue-600 transition-colors relative"
+                          title="Edit URL"
+                        >
+                          <Edit className="h-4 w-4" />
+                          {user?.isPremium && (
+                            <Crown className="h-3 w-3 text-blue-600 absolute -top-1 -right-1" />
+                          )}
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleShowQr(url)}
+                          className="h-8 w-8 p-0 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+                          title="Show QR Code"
+                        >
+                          <QrCode className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleDelete(url)}
+                          className="h-8 w-8 p-0 hover:bg-red-50 hover:text-red-600 transition-colors"
+                          title="Delete URL"
+                          disabled={deleteUrlMutation.isPending}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
 
       {/* Edit URL Modal */}
       {editingUrl && (

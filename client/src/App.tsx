@@ -20,6 +20,7 @@ import HowItWorksPage from "@/pages/how-it-works-page";
 import SitemapPage from "@/pages/sitemap-page";
 import FAQPage from "@/pages/faq-page";
 import DMCAPage from "@/pages/dmca-page";
+import CookieConsent from "@/components/cookie-consent";
 
 function Router() {
   return (
@@ -51,6 +52,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <Router />
+          <CookieConsent />
         </TooltipProvider>
       </AuthProvider>
     </QueryClientProvider>

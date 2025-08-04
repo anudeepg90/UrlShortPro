@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    
+    <meta name="monetag" content="4d425e55aaea0c38b5cd2c40b46d822b">
     <!-- Security Headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
@@ -38,6 +38,37 @@
     <!-- Favicon - Primary SVG -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "TinyYOUrl",
+      "url": "https://tinyyourl.com",
+      "description": "Create short, memorable links for free. Track clicks, generate QR codes, and manage your URLs with our powerful platform.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://tinyyourl.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "TinyYOUrl",
+      "url": "https://tinyyourl.com",
+      "logo": "https://tinyyourl.com/favicon.svg",
+      "description": "Professional URL shortening service with analytics and QR code generation",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "url": "https://tinyyourl.com/contact"
+      }
+    }
+    </script>
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -46,8 +77,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5533166353045175" crossorigin="anonymous"></script>
+
   </head>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3G3D8D6MRE"></script>
@@ -61,7 +91,42 @@
     page_location: 'https://tinyyourl.com'
   });
 </script>
-  <body>
+    <body>
+    <!-- Monetag Scripts - Web Integration -->
+    <script>
+      // Only load ads on homepage
+      if (window.location.pathname === '/' || window.location.pathname === '') {
+        // New zone script (zone 161009)
+        (function(a,b,c,d){a.src=b,a.setAttribute('data-zone',c),a.async=true,a.setAttribute('data-cfasync','false'),d.appendChild(a);})(document.createElement('script'),'https://fpyf8.com/88/tag.min.js','161009',document.body||document.documentElement);
+      }
+    </script>
+    
+    <!-- Server-side rendered navigation for SEO -->
+    <nav style="display: none;" aria-hidden="true">
+      <a href="/features">Features</a>
+      <a href="/how-it-works">How It Works</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/faq">FAQ</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/dmca">DMCA & Abuse</a>
+      <a href="/sitemap">Sitemap</a>
+      <a href="/auth">Sign In</a>
+      <a href="/dashboard">Dashboard</a>
+    </nav>
+    
+    <!-- Server-side rendered content for SEO -->
+    <main style="display: none;" aria-hidden="true">
+      <h1>TinyYOUrl - Free URL Shortener with QR Codes & Analytics</h1>
+      <h2>Create short, memorable links for free</h2>
+      <h2>Track clicks, generate QR codes, and manage your URLs</h2>
+      <h2>Perfect for social media, marketing, and business use</h2>
+      <p>Create short, memorable links for free. Track clicks, generate QR codes, and manage your URLs with our powerful platform. Perfect for social media, marketing, and business use.</p>
+      <p>Features include: Free URL shortening, QR code generation, advanced analytics, bulk URL shortening, custom domains, and priority support.</p>
+      <p>Use cases: Social media, marketing campaigns, business links, personal organization, print media with QR codes.</p>
+    </main>
+    
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

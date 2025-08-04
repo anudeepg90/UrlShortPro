@@ -509,6 +509,105 @@ export function registerRoutes(app: Express): Server {
       res.status(500).json({ message: "Failed to delete URL" });
     }
   });
+  // SEO Routes for better crawlability
+  app.get("/robots.txt", (req, res) => {
+    res.type("text/plain");
+    res.send(`User-agent: *
+Allow: /
+
+# Allow all important pages
+Allow: /features
+Allow: /how-it-works
+Allow: /about
+Allow: /contact
+Allow: /faq
+Allow: /terms
+Allow: /privacy
+Allow: /sitemap
+Allow: /dmca
+Allow: /auth
+
+# Block sensitive areas
+Disallow: /dashboard
+Disallow: /api/
+Disallow: /admin/
+
+# Sitemap location
+Sitemap: https://tinyyourl.com/sitemap.xml`);
+  });
+
+  app.get("/sitemap.xml", (req, res) => {
+    res.type("application/xml");
+    res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://tinyyourl.com/</loc>
+    <lastmod>2025-01-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://tinyyourl.com/features</loc>
+    <lastmod>2025-01-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tinyyourl.com/how-it-works</loc>
+    <lastmod>2025-01-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tinyyourl.com/about</loc>
+    <lastmod>2025-01-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tinyyourl.com/contact</loc>
+    <lastmod>2025-01-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tinyyourl.com/faq</loc>
+    <lastmod>2025-01-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tinyyourl.com/terms</loc>
+    <lastmod>2025-01-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tinyyourl.com/privacy</loc>
+    <lastmod>2025-01-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tinyyourl.com/sitemap</loc>
+    <lastmod>2025-01-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://tinyyourl.com/dmca</loc>
+    <lastmod>2025-01-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://tinyyourl.com/auth</loc>
+    <lastmod>2025-01-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>`);
+  });
 
   // Redirect short URL (exclude frontend routes)
   app.get("/:shortId", async (req, res, next) => {
@@ -516,7 +615,7 @@ export function registerRoutes(app: Express): Server {
       const { shortId } = req.params;
       
       // Skip frontend routes
-      if (shortId === 'auth' || shortId === 'dashboard' || shortId === 'src' || shortId.includes('.') || shortId.startsWith('@')) {
+      if (shortId === 'robots.txt sitemap.xml auth dashboard src' || shortId.includes('.') || shortId.startsWith('@')) {
         return next();
       }
       
