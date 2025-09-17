@@ -2,13 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="monetag" content="4d425e55aaea0c38b5cd2c40b46d822b">
     <!-- Security Headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://fpyf8.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.tinyyourl.com;" />
     
     <!-- SEO Meta Tags -->
     <title>TinyYOUrl</title>
@@ -22,18 +23,21 @@
     <meta property="og:description" content="Create short, memorable links for free. Track clicks, generate QR codes, and manage your URLs with our powerful platform." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tinyyourl.com" />
-    <meta property="og:image" content="https://tinyyourl.com/og-image.png" />
+    <meta property="og:image" content="https://tinyyourl.com/og-image.svg" />
     <meta property="og:site_name" content="TinyYOUrl" />
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="TinyYOUrl - Free URL Shortener" />
     <meta name="twitter:description" content="Create short, memorable links for free. Track clicks, generate QR codes, and manage your URLs." />
-    <meta name="twitter:image" content="https://tinyyourl.com/twitter-image.png" />
+    <meta name="twitter:image" content="https://tinyyourl.com/twitter-image.svg" />
     
     <!-- Additional SEO -->
     <link rel="canonical" href="https://tinyyourl.com" />
     <meta name="theme-color" content="#3B82F6" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-TileColor" content="#3B82F6" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
     
     <!-- Favicon - Primary SVG -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -45,12 +49,7 @@
       "@type": "WebSite",
       "name": "TinyYOUrl",
       "url": "https://tinyyourl.com",
-      "description": "Create short, memorable links for free. Track clicks, generate QR codes, and manage your URLs with our powerful platform.",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://tinyyourl.com/?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
+      "description": "Create short, memorable links for free. Track clicks, generate QR codes, and manage your URLs with our powerful platform."
     }
     </script>
 
@@ -62,6 +61,10 @@
       "url": "https://tinyyourl.com",
       "logo": "https://tinyyourl.com/favicon.svg",
       "description": "Professional URL shortening service with analytics and QR code generation",
+      "foundingDate": "2024",
+      "sameAs": [
+        "https://tinyyourl.com"
+      ],
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer service",
@@ -70,12 +73,14 @@
     }
     </script>
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     
     <!-- Preconnect for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://fpyf8.com" />
     
 
   </head>
@@ -108,6 +113,7 @@
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/faq">FAQ</a>
+      <a href="/blog">Blog</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Service</a>
       <a href="/dmca">DMCA & Abuse</a>
@@ -125,6 +131,7 @@
       <p>Create short, memorable links for free. Track clicks, generate QR codes, and manage your URLs with our powerful platform. Perfect for social media, marketing, and business use.</p>
       <p>Features include: Free URL shortening, QR code generation, advanced analytics, bulk URL shortening, custom domains, and priority support.</p>
       <p>Use cases: Social media, marketing campaigns, business links, personal organization, print media with QR codes.</p>
+      <p>Blog topics: URL shortener comparison, QR code business cards, social media link management, URL analytics guide, free vs paid URL shorteners.</p>
     </main>
     
     <div id="root"></div>

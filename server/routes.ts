@@ -628,7 +628,11 @@ Sitemap: https://tinyyourl.com/sitemap.xml`);
       }
 
       if (!url) {
-        return next(); // Let frontend handle 404s for non-existent short URLs
+        // Return 404 for non-existent short URLs to prevent redirect loops
+        return res.status(404).json({ 
+          message: "Short URL not found",
+          error: "NOT_FOUND"
+        });
       }
 
       // Redirect immediately for fastest response

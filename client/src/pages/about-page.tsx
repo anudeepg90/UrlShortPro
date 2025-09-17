@@ -3,10 +3,19 @@ import Logo from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Users, Zap, Shield, BarChart3, Globe, Heart } from 'lucide-react';
 import { Link } from 'wouter';
+import { useScrollToTop } from '@/hooks/use-scroll-to-top';
+import { SEOHead } from '@/components/seo-head';
 
 export default function AboutPage() {
+  useScrollToTop();
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+      <SEOHead 
+        title="About Us - TinyYOUrl URL Shortener"
+        description="Learn about TinyYOUrl, our mission to provide the best URL shortening service with advanced analytics and QR code generation."
+        keywords="about TinyYOUrl, URL shortener company, link management platform"
+        canonical="https://tinyyourl.com/about"
+      />
       {/* Header */}
       <header className="bg-white/80 backdrop-blur-sm border-b border-gray-200/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">

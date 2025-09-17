@@ -8,15 +8,24 @@ import { Link, BarChart3, Shield, Zap, Users, Crown, QrCode, Star, CheckCircle, 
 import Logo from "@/components/logo";
 import MobileNav from "@/components/mobile-nav";
 import { navigateWithScrollTop } from "@/lib/navigation";
+import { useScrollToTop } from "@/hooks/use-scroll-to-top";
+import { SEOHead } from "@/components/seo-head";
 
 
 
 
 export default function HomePage() {
+  useScrollToTop();
   const { user } = useAuth();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+      <SEOHead 
+        title="TinyYOUrl - Free URL Shortener with QR Codes & Analytics"
+        description="Create short, memorable links for free. Track clicks, generate QR codes, and manage your URLs with our powerful platform. Perfect for social media, marketing, and business use."
+        keywords="URL shortener, link shortener, QR code generator, link analytics, social media links, marketing tools, business links, tinyyourl"
+        canonical="https://tinyyourl.com/"
+      />
       {/* Header */}
       <nav className="bg-white/80 backdrop-blur-md shadow-sm border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,6 +43,9 @@ export default function HomePage() {
               </RouterLink>
               <RouterLink href="/how-it-works" className="text-gray-600 hover:text-gray-900 transition-colors font-medium">
                 How It Works
+              </RouterLink>
+              <RouterLink href="/blog" className="text-gray-600 hover:text-gray-900 transition-colors font-medium">
+                Blog
               </RouterLink>
               <RouterLink href="/about" className="text-gray-600 hover:text-gray-900 transition-colors font-medium">
                 About

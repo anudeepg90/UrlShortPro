@@ -1,0 +1,33 @@
+<svg width="800" height="400" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="400" fill="#F3F4F6"/>
+  <rect x="50" y="50" width="700" height="300" fill="#FEF2F2" rx="12"/>
+  
+  <!-- Free vs Paid Comparison -->
+  <rect x="150" y="100" width="200" height="200" fill="white" stroke="#10B981" stroke-width="3" rx="8"/>
+  <rect x="450" y="100" width="200" height="200" fill="white" stroke="#F59E0B" stroke-width="3" rx="8"/>
+  
+  <!-- Free Tier -->
+  <circle cx="250" cy="140" r="20" fill="#10B981"/>
+  <text x="250" y="147" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">$</text>
+  <text x="250" y="180" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1F2937" text-anchor="middle">FREE</text>
+  <text x="250" y="200" font-family="Arial, sans-serif" font-size="14" fill="#6B7280" text-anchor="middle">Basic Features</text>
+  <text x="250" y="220" font-family="Arial, sans-serif" font-size="14" fill="#6B7280" text-anchor="middle">Limited Analytics</text>
+  <text x="250" y="240" font-family="Arial, sans-serif" font-size="14" fill="#6B7280" text-anchor="middle">Standard Support</text>
+  
+  <!-- Paid Tier -->
+  <circle cx="550" cy="140" r="20" fill="#F59E0B"/>
+  <text x="550" y="147" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">$$</text>
+  <text x="550" y="180" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1F2937" text-anchor="middle">PREMIUM</text>
+  <text x="550" y="200" font-family="Arial, sans-serif" font-size="14" fill="#6B7280" text-anchor="middle">Advanced Features</text>
+  <text x="550" y="220" font-family="Arial, sans-serif" font-size="14" fill="#6B7280" text-anchor="middle">Full Analytics</text>
+  <text x="550" y="240" font-family="Arial, sans-serif" font-size="14" fill="#6B7280" text-anchor="middle">Priority Support</text>
+  
+  <!-- VS Arrow -->
+  <path d="M370 200L400 200M390 190L400 200L390 210" stroke="#6B7280" stroke-width="2" fill="none"/>
+  
+  <!-- Title -->
+  <text x="400" y="320" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="middle">Free vs Paid URL Shorteners</text>
+  <text x="400" y="350" font-family="Arial, sans-serif" font-size="16" fill="#6B7280" text-anchor="middle">Choose the Right Plan for You</text>
+</svg>
+
+

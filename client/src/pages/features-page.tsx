@@ -3,10 +3,19 @@ import Logo from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Zap, BarChart3, Shield, Users, Globe, QrCode, Link, Star, Crown, Clock, CheckCircle } from 'lucide-react';
 import { Link as RouterLink } from 'wouter';
+import { useScrollToTop } from '@/hooks/use-scroll-to-top';
+import { SEOHead } from '@/components/seo-head';
 
 export default function FeaturesPage() {
+  useScrollToTop();
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+      <SEOHead 
+        title="Features - TinyYOUrl URL Shortener"
+        description="Discover powerful features including bulk URL shortening, advanced analytics, QR code generation, custom aliases, and more. Perfect for businesses and power users."
+        keywords="URL shortener features, bulk URL shortening, link analytics, QR codes, custom aliases, business tools"
+        canonical="https://tinyyourl.com/features"
+      />
       {/* Header */}
       <header className="bg-white/80 backdrop-blur-sm border-b border-gray-200/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">

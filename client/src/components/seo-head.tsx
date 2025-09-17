@@ -138,5 +138,35 @@ export const seoConfigs = {
     title: "DMCA & Report Abuse - TinyYOUrl",
     description: "Report copyright violations, abuse, or inappropriate content. TinyYOUrl's DMCA and abuse reporting page for URL shortener service.",
     keywords: "DMCA, copyright, abuse report, TinyYOUrl, URL shortener legal"
+  },
+  blog: {
+    title: "Blog - URL Shortener Tips, Tutorials & Insights | TinyYOUrl",
+    description: "Expert insights on URL shortening, QR codes, link analytics, and digital marketing. Learn best practices, tutorials, and industry tips from TinyYOUrl.",
+    keywords: "URL shortener blog, link management tips, QR code tutorials, digital marketing, link analytics, URL shortening guide"
+  },
+  blogComparison: {
+    title: "10 Best URL Shorteners for 2025: Complete Comparison & Reviews",
+    description: "I've tested dozens of URL shorteners this year. Here's my honest comparison of the top 10 platforms, including pricing, features, and real user experience. Find the perfect URL shortener for your needs.",
+    keywords: "best url shortener 2025, url shortener comparison, free url shortener, url shortener with analytics, QR code url shortener, bitly vs tinyurl, url shortener reviews"
+  },
+  blogQRCode: {
+    title: "How to Create QR Codes for Your Business Cards (Complete Guide)",
+    description: "Learn how to add QR codes to your business cards to make networking more effective. Step-by-step guide with real examples and best practices for 2025.",
+    keywords: "QR code business cards, business card QR code, networking QR codes, digital business cards, QR code marketing, business card design"
+  },
+  blogSocialMedia: {
+    title: "Social Media Link Management: Organize and Track Your Links Like a Pro",
+    description: "I used to have 47 different spreadsheets for my social media links. It was a nightmare. Now I have a system that actually works. Here's how I turned chaos into a well-oiled machine.",
+    keywords: "social media link management, link tracking, social media links, link organization, social media marketing, link analytics, URL shortener social media"
+  },
+  blogAnalytics: {
+    title: "URL Shortener Analytics: What Marketers Need to Know in 2025",
+    description: "Understanding your link performance is crucial for marketing success. Here's how to interpret URL shortener analytics and make data-driven decisions that actually move the needle.",
+    keywords: "URL shortener analytics, link tracking, click analytics, marketing metrics, link performance, URL analytics dashboard, link statistics"
+  },
+  blogFreeVsPaid: {
+    title: "Free vs Paid URL Shorteners: When Should You Upgrade?",
+    description: "Is the free tier enough, or do you need premium features? Real-world comparison of free and paid URL shortener features, with honest advice on when to upgrade.",
+    keywords: "free vs paid URL shortener, URL shortener pricing, URL shortener features, when to upgrade URL shortener, URL shortener comparison, premium URL shortener"
   }
 }; 

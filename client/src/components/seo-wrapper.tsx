@@ -16,6 +16,18 @@ export const SEOWrapper: React.FC<SEOWrapperProps> = ({ children }) => {
         return seoConfigs.features;
       case '/how-it-works':
         return seoConfigs.howItWorks;
+      case '/blog':
+        return seoConfigs.blog;
+      case '/blog/url-shortener-comparison-2025':
+        return seoConfigs.blogComparison;
+    case '/blog/qr-code-business-cards':
+      return seoConfigs.blogQRCode;
+    case '/blog/social-media-link-management':
+      return seoConfigs.blogSocialMedia;
+    case '/blog/url-analytics-guide':
+      return seoConfigs.blogAnalytics;
+    case '/blog/free-vs-paid-url-shorteners':
+      return seoConfigs.blogFreeVsPaid;
       case '/about':
         return seoConfigs.about;
       case '/contact':

@@ -1,18 +1,31 @@
 #!/bin/bash
 
 # TinyYOUrl Production Deployment Script
-# This script deploys both frontend and backend for production
+# This script deploys both frontend (Firebase) and backend (Cloud Run)
 
 set -e
 
 echo "🚀 Starting TinyYOUrl production deployment..."
 
-# Colors for output
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m' # No Color
+# Check if required tools are installed
+if ! command -v gcloud &> /dev/null; then
+    echo "❌ Google Cloud CLI is not installed. Please install it first:"
+    echo "brew install google-cloud-sdk"
+    exit 1
+fi
+
+if ! command -v firebase &> /dev/null; then
+    echo "❌ Firebase CLI is not installed. Please install it first:"
+    echo "npm install -g firebase-tools"
+    exit 1
+fi
+
+# Check if user is authenticated
+if ! gcloud auth list --filter=status:ACTIVE --format="value(account)" | grep -q .; then
+    echo "❌ Not authenticated with Google Cloud. Please run:"
+    echo "gcloud auth login"
+    exit 1
+fi
 
 # Configuration
 PROJECT_ID="linkvault-181c7"
@@ -20,131 +33,116 @@ SERVICE_NAME="tinyyourl-api"
 REGION="us-central1"
 DOMAIN="tinyyourl.com"
 
-echo -e "${BLUE}📋 Project: $PROJECT_ID${NC}"
-echo -e "${BLUE}🌍 Region: $REGION${NC}"
-echo -e "${BLUE}🔧 Service: $SERVICE_NAME${NC}"
-echo -e "${BLUE}🌐 Domain: $DOMAIN${NC}"
-
-# Check if gcloud is installed
-if ! command -v gcloud &> /dev/null; then
-    echo -e "${RED}❌ Google Cloud CLI is not installed. Please install it first:${NC}"
-    echo "https://cloud.google.com/sdk/docs/install"
-    exit 1
-fi
-
-# Check if user is authenticated
-if ! gcloud auth list --filter=status:ACTIVE --format="value(account)" | grep -q .; then
-    echo -e "${RED}❌ Not authenticated with Google Cloud. Please run:${NC}"
-    echo "gcloud auth login"
-    exit 1
-fi
-
-# Check if Firebase CLI is installed
-if ! command -v firebase &> /dev/null; then
-    echo -e "${RED}❌ Firebase CLI is not installed. Please install it first:${NC}"
-    echo "npm install -g firebase-tools"
-    exit 1
-fi
+echo "📋 Project: $PROJECT_ID"
+echo "🌍 Region: $REGION"
+echo "🔧 Service: $SERVICE_NAME"
+echo "🌐 Domain: $DOMAIN"
 
 # Set the project
-echo -e "${YELLOW}🔧 Setting Google Cloud project...${NC}"
 gcloud config set project $PROJECT_ID
 
 # Step 1: Build the application
-echo -e "${YELLOW}🔨 Building application...${NC}"
+echo "🔨 Building application..."
 npm run build
 
 if [ $? -ne 0 ]; then
-    echo -e "${RED}❌ Build failed!${NC}"
+    echo "❌ Build failed. Please fix the build errors and try again."
     exit 1
 fi
 
-echo -e "${GREEN}✅ Build completed successfully${NC}"
+echo "✅ Build completed successfully!"
 
 # Step 2: Deploy Backend to Cloud Run
-echo -e "${YELLOW}🐳 Building and deploying backend to Cloud Run...${NC}"
+echo "🐳 Deploying backend to Cloud Run..."
 
 # Build and push Docker image
+echo "📦 Building Docker image..."
 gcloud builds submit --tag gcr.io/$PROJECT_ID/$SERVICE_NAME
 
 # Deploy to Cloud Run
+echo "🚀 Deploying to Cloud Run..."
 gcloud run deploy $SERVICE_NAME \
   --image gcr.io/$PROJECT_ID/$SERVICE_NAME \
   --platform managed \
   --region $REGION \
   --allow-unauthenticated \
-  --port 8080 \
+  --port 5173 \
   --memory 512Mi \
   --cpu 1 \
   --max-instances 10 \
   --set-env-vars NODE_ENV=production \
-  --set-env-vars CLOUD_RUN_URL=https://$SERVICE_NAME-$REGION-$PROJECT_ID.a.run.app
+  --set-env-vars SUPABASE_URL=https://epcqeqcqqzzpolymqflm.supabase.co \
+  --set-env-vars SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVwY3FlcWNxcXp6cG9seW1xZmxtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIyNTkxODksImV4cCI6MjA2NzgzNTE4OX0.1eEibQkblIem4TkAIkh9afrHiqm1EOURw3hvUDMjbLw
 
 # Get the service URL
 SERVICE_URL=$(gcloud run services describe $SERVICE_NAME --region=$REGION --format="value(status.url)")
 
-echo -e "${GREEN}✅ Backend deployed successfully!${NC}"
-echo -e "${BLUE}🔗 Backend URL: $SERVICE_URL${NC}"
+echo "✅ Backend deployed successfully!"
+echo "🔗 Backend URL: $SERVICE_URL"
 
-# Step 3: Deploy Frontend to Firebase
-echo -e "${YELLOW}🔥 Deploying frontend to Firebase Hosting...${NC}"
-
-# Deploy to Firebase
-firebase deploy --only hosting
-
-echo -e "${GREEN}✅ Frontend deployed successfully!${NC}"
-
-# Step 4: Update environment variables
-echo -e "${YELLOW}🔧 Updating environment configuration...${NC}"
+# Step 3: Update frontend configuration
+echo "⚙️ Updating frontend configuration..."
 
 # Create production environment file
 cat > .env.production << EOF
-VITE_API_URL=$SERVICE_URL
-VITE_DOMAIN=$DOMAIN
-NODE_ENV=production
+VITE_API_BASE_URL=$SERVICE_URL
+VITE_SHORT_URL_DOMAIN=$DOMAIN
 EOF
 
-echo -e "${GREEN}✅ Environment configuration updated${NC}"
+echo "✅ Frontend configuration updated!"
 
-# Step 5: Verify deployment
-echo -e "${YELLOW}🔍 Verifying deployment...${NC}"
+# Step 4: Deploy Frontend to Firebase
+echo "🔥 Deploying frontend to Firebase..."
 
-# Test backend health
-echo -e "${BLUE}Testing backend health...${NC}"
-if curl -f "$SERVICE_URL/api/health" > /dev/null 2>&1; then
-    echo -e "${GREEN}✅ Backend is healthy${NC}"
+# Build for production
+npm run build
+
+# Deploy to Firebase
+firebase deploy --only hosting:tinyyourl
+
+echo "✅ Frontend deployed successfully!"
+
+# Step 5: Test the deployment
+echo "🧪 Testing deployment..."
+
+# Wait a moment for deployment to propagate
+sleep 10
+
+# Test the API
+echo "Testing API endpoint..."
+API_RESPONSE=$(curl -s "$SERVICE_URL/api/health" || echo "API not responding")
+
+if [[ $API_RESPONSE == *"ok"* ]] || [[ $API_RESPONSE == *"health"* ]]; then
+    echo "✅ API is responding correctly"
 else
-    echo -e "${YELLOW}⚠️  Backend health check failed (this might be normal if no health endpoint exists)${NC}"
+    echo "⚠️ API might not be responding correctly. Response: $API_RESPONSE"
 fi
 
-# Test frontend
-echo -e "${BLUE}Testing frontend...${NC}"
-if curl -f "https://$DOMAIN" > /dev/null 2>&1; then
-    echo -e "${GREEN}✅ Frontend is accessible${NC}"
+# Test the frontend
+echo "Testing frontend..."
+FRONTEND_RESPONSE=$(curl -s "https://$DOMAIN" | grep -i "tinyyourl" | head -1 || echo "Frontend not responding")
+
+if [[ $FRONTEND_RESPONSE == *"TinyYOUrl"* ]]; then
+    echo "✅ Frontend is responding correctly"
 else
-    echo -e "${YELLOW}⚠️  Frontend test failed (domain might not be configured yet)${NC}"
+    echo "⚠️ Frontend might not be responding correctly"
 fi
 
-# Step 6: Display final information
-echo -e "${GREEN}🎉 Deployment completed successfully!${NC}"
 echo ""
-echo -e "${BLUE}📊 Deployment Summary:${NC}"
-echo -e "  🌐 Frontend URL: https://$DOMAIN"
-echo -e "  🔗 Backend URL: $SERVICE_URL"
-echo -e "  📁 Project ID: $PROJECT_ID"
-echo -e "  🌍 Region: $REGION"
+echo "🎉 Deployment completed successfully!"
 echo ""
-echo -e "${YELLOW}📝 Next Steps:${NC}"
-echo "1. Configure your domain DNS to point to Firebase Hosting"
-echo "2. Set up SSL certificates (Firebase handles this automatically)"
-echo "3. Update your AdSense verification with the new domain"
-echo "4. Test all features on the new domain"
-echo "5. Monitor logs and performance"
+echo "📊 Deployment Summary:"
+echo "   Backend URL: $SERVICE_URL"
+echo "   Frontend URL: https://$DOMAIN"
+echo "   API Health: $SERVICE_URL/api/health"
 echo ""
-echo -e "${BLUE}🔧 Useful Commands:${NC}"
-echo "  View backend logs: gcloud logs read --service=$SERVICE_NAME --region=$REGION"
-echo "  View Firebase logs: firebase hosting:log"
-echo "  Monitor performance: firebase console"
-echo "  Update backend: ./deploy-production.sh"
+echo "🔧 Next steps:"
+echo "   1. Test all features on https://$DOMAIN"
+echo "   2. Check analytics and monitoring"
+echo "   3. Verify SSL certificates"
+echo "   4. Test URL shortening functionality"
 echo ""
-echo -e "${GREEN}🚀 TinyYOUrl is now live on https://$DOMAIN${NC}" 
+echo "📈 Monitor your deployment:"
+echo "   - Cloud Run Console: https://console.cloud.google.com/run"
+echo "   - Firebase Console: https://console.firebase.google.com/project/$PROJECT_ID"
+echo "   - Supabase Dashboard: https://app.supabase.com/project/epcqeqcqqzzpolymqflm" 

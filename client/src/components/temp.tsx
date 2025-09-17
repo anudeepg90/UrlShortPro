@@ -136,11 +136,6 @@ export default MonetagAds;
       "name": "TinyYOUrl",
       "url": "https://tinyyourl.com",
       "description": "Create short, memorable links for free. Track clicks, generate QR codes, and manage your URLs with our powerful platform.",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://tinyyourl.com/?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
     }
     </script>
 

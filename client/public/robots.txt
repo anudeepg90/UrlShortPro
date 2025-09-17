@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Allow all important pages
+# Allow all main pages
 Allow: /features
 Allow: /how-it-works
 Allow: /about
@@ -9,19 +9,22 @@ Allow: /contact
 Allow: /faq
 Allow: /terms
 Allow: /privacy
-Allow: /sitemap
 Allow: /dmca
-Allow: /auth
+Allow: /sitemap
 
-# Block sensitive areas
+# Allow all blog pages
+Allow: /blog
+Allow: /blog/
+Allow: /blog/url-shortener-comparison-2025
+Allow: /blog/qr-code-business-cards
+Allow: /blog/social-media-link-management
+Allow: /blog/url-analytics-guide
+Allow: /blog/free-vs-paid-url-shorteners
+
+# Disallow private areas
 Disallow: /dashboard
 Disallow: /api/
-Disallow: /admin/
-Disallow: /_next/
-Disallow: /static/
+Disallow: /admin
 
 # Sitemap location
 Sitemap: https://tinyyourl.com/sitemap.xml
-
-# Crawl delay (optional)
-Crawl-delay: 1

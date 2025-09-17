@@ -1,12 +1,21 @@
 import React from 'react';
 import Logo from '@/components/logo';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Home, FileText, Shield, Users, Settings, HelpCircle, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Home, FileText, Shield, Users, Settings, HelpCircle, ExternalLink, BookOpen, TrendingUp, QrCode, BarChart3, DollarSign } from 'lucide-react';
 import { Link } from 'wouter';
+import { useScrollToTop } from '@/hooks/use-scroll-to-top';
+import { SEOHead } from '@/components/seo-head';
 
 export default function SitemapPage() {
+  useScrollToTop();
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+      <SEOHead 
+        title="Sitemap - TinyYOUrl"
+        description="Complete sitemap of TinyYOUrl URL shortener. Find all pages and resources on our platform."
+        keywords="TinyYOUrl sitemap, URL shortener pages, site navigation"
+        canonical="https://tinyyourl.com/sitemap"
+      />
       {/* Header */}
       <header className="bg-white/80 backdrop-blur-sm border-b border-gray-200/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -38,7 +47,7 @@ export default function SitemapPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Main Pages */}
             <div>
               <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
@@ -172,6 +181,87 @@ export default function SitemapPage() {
                 </div>
               </div>
             </div>
+
+            {/* Blog Section */}
+            <div>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-6 flex items-center">
+                <BookOpen className="h-6 w-6 mr-2 text-green-600" />
+                Blog & Resources
+              </h2>
+              <div className="space-y-4">
+                <Link href="/blog">
+                  <div className="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                    <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                      <BookOpen className="h-4 w-4 text-green-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">Blog Home</h3>
+                      <p className="text-sm text-gray-600">All our latest articles and guides</p>
+                    </div>
+                  </div>
+                </Link>
+
+                <Link href="/blog/url-shortener-comparison-2025">
+                  <div className="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                      <TrendingUp className="h-4 w-4 text-blue-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">URL Shortener Comparison 2025</h3>
+                      <p className="text-sm text-gray-600">Complete comparison of the best URL shorteners</p>
+                    </div>
+                  </div>
+                </Link>
+
+                <Link href="/blog/qr-code-business-cards">
+                  <div className="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                      <QrCode className="h-4 w-4 text-purple-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">QR Code Business Cards</h3>
+                      <p className="text-sm text-gray-600">How to create QR codes for business cards</p>
+                    </div>
+                  </div>
+                </Link>
+
+                <Link href="/blog/social-media-link-management">
+                  <div className="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                    <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center mr-3">
+                      <ExternalLink className="h-4 w-4 text-orange-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">Social Media Link Management</h3>
+                      <p className="text-sm text-gray-600">Organize and track your social media links</p>
+                    </div>
+                  </div>
+                </Link>
+
+                <Link href="/blog/url-analytics-guide">
+                  <div className="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                    <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center mr-3">
+                      <BarChart3 className="h-4 w-4 text-emerald-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">URL Analytics Guide</h3>
+                      <p className="text-sm text-gray-600">What marketers need to know about analytics</p>
+                    </div>
+                  </div>
+                </Link>
+
+                <Link href="/blog/free-vs-paid-url-shorteners">
+                  <div className="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
+                    <div className="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center mr-3">
+                      <DollarSign className="h-4 w-4 text-yellow-600" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">Free vs Paid URL Shorteners</h3>
+                      <p className="text-sm text-gray-600">When should you upgrade?</p>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Additional Information */}
@@ -192,6 +282,7 @@ export default function SitemapPage() {
                 <ul className="space-y-2 text-sm text-gray-600">
                   <li>• <Link href="/" className="text-blue-600 hover:underline">Start shortening URLs</Link></li>
                   <li>• <Link href="/features" className="text-blue-600 hover:underline">View all features</Link></li>
+                  <li>• <Link href="/blog" className="text-blue-600 hover:underline">Read our blog</Link></li>
                   <li>• <Link href="/contact" className="text-blue-600 hover:underline">Get support</Link></li>
                   <li>• <Link href="/about" className="text-blue-600 hover:underline">Learn about us</Link></li>
                 </ul>

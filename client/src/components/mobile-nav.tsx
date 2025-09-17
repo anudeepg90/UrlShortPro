@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link as RouterLink } from 'wouter';
-import { X, Menu, Home, Zap, HelpCircle, Users, Mail, FileText, Shield, Info, Map } from 'lucide-react';
+import { X, Menu, Home, Zap, HelpCircle, Users, Mail, FileText, Shield, Info, Map, BookOpen } from 'lucide-react';
 import Logo from './logo';
 import { navigateWithScrollTop } from '@/lib/navigation';
 
@@ -33,6 +33,13 @@ const navigationItems: NavigationItem[] = [
     icon: HelpCircle,
     hasPage: true,
     description: 'Step-by-step guide'
+  },
+  {
+    name: 'Blog',
+    href: '/blog',
+    icon: BookOpen,
+    hasPage: true,
+    description: 'Tips, tutorials & insights'
   },
   {
     name: 'About Us',

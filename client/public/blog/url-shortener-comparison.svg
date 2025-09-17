@@ -1,0 +1,24 @@
+<svg width="800" height="400" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="400" fill="#F3F4F6"/>
+  <rect x="50" y="50" width="700" height="300" fill="#E5F3FF" rx="12"/>
+  
+  <!-- URL Shortener Icons -->
+  <rect x="150" y="120" width="80" height="60" fill="#3B82F6" rx="8"/>
+  <rect x="250" y="120" width="80" height="60" fill="#6366F1" rx="8"/>
+  <rect x="350" y="120" width="80" height="60" fill="#8B5CF6" rx="8"/>
+  <rect x="450" y="120" width="80" height="60" fill="#EC4899" rx="8"/>
+  <rect x="550" y="120" width="80" height="60" fill="#10B981" rx="8"/>
+  
+  <!-- Link symbols -->
+  <path d="M170 140L190 160M190 140L170 160" stroke="white" stroke-width="2"/>
+  <path d="M270 140L290 160M290 140L270 160" stroke="white" stroke-width="2"/>
+  <path d="M370 140L390 160M390 140L370 160" stroke="white" stroke-width="2"/>
+  <path d="M470 140L490 160M490 140L470 160" stroke="white" stroke-width="2"/>
+  <path d="M570 140L590 160M590 140L570 160" stroke="white" stroke-width="2"/>
+  
+  <!-- Title -->
+  <text x="400" y="280" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#1F2937" text-anchor="middle">URL Shortener Comparison</text>
+  <text x="400" y="310" font-family="Arial, sans-serif" font-size="16" fill="#6B7280" text-anchor="middle">Find the Best Platform for Your Needs</text>
+</svg>
+
+
